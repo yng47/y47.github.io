@@ -1,0 +1,159 @@
+
+/* =========================================
+   ASCII CHARACTER — FONT
+========================================= */
+
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("./fonts/JetBrainsMono%5Bwght%5D.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 100 800;
+    font-display: swap;
+}
+
+
+/* =========================================
+   CHARACTER CONTAINER
+========================================= */
+
+.iphone .main-container {
+    position: relative;
+}
+
+.iphone .main-container .ascii-character {
+    position: absolute;
+
+    /* Position inside Skills panel */
+    top: 16%;
+    left: 56%;
+
+    z-index: 5;
+    width: max-content;
+
+    color: #303036;
+    pointer-events: none;
+
+    /* Retro idle movement */
+    animation: ascii-cat-float 2.4s ease-in-out infinite;
+
+    will-change: transform;
+}
+
+
+/* =========================================
+   ASCII ART
+========================================= */
+
+.iphone .main-container .ascii-character__art {
+    margin: 0;
+    padding: 0;
+
+    /* Explicit font assignment */
+    font-family:
+        "JetBrains Mono",
+        "Noto Sans Symbols 2",
+        monospace !important;
+
+    font-size: clamp(28px, 3vw, 38px);
+    font-weight: 500;
+
+    line-height: 1.05;
+    letter-spacing: 0;
+
+    white-space: pre;
+    overflow: visible;
+
+    font-variant-ligatures: none;
+    font-feature-settings: "liga" 0, "calt" 0;
+
+    color: #303036 !important;
+
+    /* Face looks left */
+    transform: scaleX(-1);
+    transform-origin: center;
+
+    user-select: none;
+}
+
+
+/* =========================================
+   FLOATING — RETRO IDLE
+========================================= */
+
+@keyframes ascii-cat-float {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    25% {
+        transform: translateY(-4px);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+
+    75% {
+        transform: translateY(-3px);
+    }
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+
+    .iphone .main-container .ascii-character {
+        top: 16%;
+        left: 56%;
+    }
+
+    .iphone .main-container .ascii-character__art {
+        font-size: clamp(20px, 2.7vw, 28px);
+    }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+
+    .iphone .main-container .ascii-character {
+        top: 16%;
+        left: 56%;
+    }
+
+    .iphone .main-container .ascii-character__art {
+        font-size: clamp(12px, 3.8vw, 18px);
+    }
+}
+
+
+/* =========================================
+   SHORT MOBILE SCREENS
+========================================= */
+
+@media (max-height: 670px) and (max-width: 480px) {
+
+    .iphone .main-container .ascii-character__art {
+        font-size: clamp(11px, 3.2vw, 15px);
+    }
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .iphone .main-container .ascii-character {
+        animation: none;
+        will-change: auto;
+    }
+}

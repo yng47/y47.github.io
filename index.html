@@ -7,6 +7,10 @@
     <link rel="stylesheet" href="globals.css" />
     <link rel="stylesheet" href="styleguide.css" />
     <link rel="stylesheet" href="style.css" />
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Symbols+2:wght@400&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="ascii-animation.css" />
 
 	<link rel="icon" href="/img/y47icon.svg" type="image/svg+xml" sizes="any">
 	<link rel="icon" href="/img/y47icon.ico" sizes="32x32">
@@ -79,7 +83,22 @@
 			</div>
 		  </div>
         </div>
-        <img class="overlay-image" src="img/vert3.webp" />
+        <div
+            class="ascii-character"
+            data-ascii-character="cat"
+            role="img"
+            aria-label="Animated ASCII cat"
+        >
+        <pre class="ascii-character__art">⠀⠀⠀
+        ⠀⢠⣦⡀⠀⠀⠀⠀⣰⡟⣧⠀⠀⠀
+        ⠀⣼⠈⢻⣄⣀⣀⣰⡿⠀⠘⣧⠀⠀
+        ⢀⠟⠀⠴⠿⠿⠿⠿⠿⠷⠦⠼⢆⠀
+        ⢸⠀⠀⡠⣤⡀⠀⠀⠀⡠⣤⡀⠘⡄
+        ⢸⠀⠸⡀⣿⡸⠀⠀⠸⡀⣿⡸⠀⢣
+        ⢸⠀⠀⠈⠉⣀⣀⣀⣀⡈⠉⠀⠀⢸
+        ⠘⣄⠀⠀⠀⠹⣿⣿⡿⠁⣀⣀⠤⠊
+        ⠀⠀⠉⠉⠒⠒⠚⠋⠉⠉⠀⠀⠀⠀</pre>
+        </div>
       </div>
 <div class="menu-container">
 
@@ -178,6 +197,7 @@
 <script src="lang-switch.js"></script>
 	<script src="menu-tap.js"></script>
     <script src="popup.js"></script>
+	<script src="ascii-animation.js"></script>
   </body>
 </html>
 
