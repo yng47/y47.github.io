@@ -40,7 +40,7 @@ if (art) {
     ];
 
     const configs = [
-        { folder: "./ascii/cat/", blink: true },
+        { folder: "./ascii/cat/", blink: false },
         { folder: "./ascii/cat2/", blink: false }
     ];
 
