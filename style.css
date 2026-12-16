@@ -1279,35 +1279,122 @@ body#ai-page .ai-link {
     }
 }
 
-/* HOMEPAGE CONTACT ANCHORED TO .IPHONE */
+/* =========================================
+   HOMEPAGE — FIXED CONTACT OVERLAY
+========================================= */
 
-@media (max-width: 480px) {
+.iphone > .home-contact-container,
+.iphone > .home-popup-wrapper {
+    --contact-size: 5vh;
+    --contact-bottom: calc(2vh + env(safe-area-inset-bottom, 0px));
+    --contact-gap: 1vh;
 
-    .iphone {
-        position: relative;
-    }
+    position: fixed;
+    top: auto;
+    left: 50%;
+    right: auto;
 
-    .iphone > .home-contact-container,
-    .iphone > .home-popup-wrapper {
-        position: absolute;
-        top: calc(100% + 8px);
-        bottom: auto;
-        left: auto;
-        right: 7%;
-    }
+    transform: translateX(-50%);
+    margin: 0;
+}
 
-    .iphone > .home-contact-container {
-        z-index: 10001;
-    }
 
-    .iphone > .home-popup-wrapper {
-        z-index: 10000;
-    }
+/* Mail button */
 
-    .iphone > .home-popup-wrapper .popup-container {
-        left: auto;
-        right: 0;
-        bottom: 100%;
-        margin-bottom: 8px;
-    }
+.iphone > .home-contact-container {
+    bottom: var(--contact-bottom);
+
+    width: var(--contact-size);
+    height: var(--contact-size);
+    max-width: none;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: none;
+    border: none;
+    box-shadow: none;
+
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+
+    z-index: 10001;
+}
+
+.home-contact-container .contact-icon {
+    width: 100%;
+    height: 100%;
+}
+
+.home-contact-container .contact-icon svg {
+    width: 2.8vh;
+    height: 2.8vh;
+    display: block;
+}
+
+
+/* Popup positioning */
+
+.iphone > .home-popup-wrapper {
+    bottom: calc(
+        var(--contact-bottom) +
+        var(--contact-size) +
+        var(--contact-gap)
+    );
+
+    width: max-content;
+
+    align-items: center;
+    pointer-events: none;
+
+    z-index: 10000;
+}
+
+
+/* Popup appearance */
+
+.home-popup-wrapper .popup-container {
+    position: relative;
+
+    left: auto;
+    right: auto;
+    bottom: auto;
+
+    margin: 0;
+    padding: 1vh;
+
+    border-radius: 5vh;
+    border-width: 0.1vh;
+
+    backdrop-filter: blur(1vh);
+    -webkit-backdrop-filter: blur(1vh);
+
+    box-shadow: 0 0.8vh 3vh rgba(0, 0, 0, 0.1);
+
+    transform: translateY(1vh);
+    pointer-events: none;
+}
+
+.home-popup-wrapper .popup-container.show {
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.home-popup-wrapper .menu-content {
+    justify-content: center;
+    gap: 0.25vh;
+}
+
+.home-popup-wrapper .pop-icon {
+    width: 3.5vh;
+    height: 3.5vh;
+}
+
+
+/* Consistent icon color on all devices */
+
+.home-contact-container .contact-icon path,
+.home-popup-wrapper .pop-icon path {
+    fill: #000000;
 }
