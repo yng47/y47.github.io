@@ -450,7 +450,7 @@ body {
 /* =========================
     TABLET (768px - 1439px)
 ========================= */
-@media (min-width: 768px) and (max-width: 1023px) {
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
 
 body {
   align-items: center;
@@ -547,7 +547,7 @@ body {
 /* =========================
    TABLET LANDSCAPE AND DESKTOP (1024+)
 ========================= */
-@media (min-width: 1024px) { /*  TABLET LANDSCAPE TABLET LANDSCAPE TABLET LANDSCAPE TABLET LANDSCAPE TABLET LANDSCAPE*/
+@media (min-width: 1024px), (orientation: landscape) { /*  TABLET LANDSCAPE TABLET LANDSCAPE TABLET LANDSCAPE TABLET LANDSCAPE TABLET LANDSCAPE*/
 
 body {
   align-items: center;
@@ -1397,4 +1397,44 @@ body#ai-page .ai-link {
 .home-contact-container .contact-icon path,
 .home-popup-wrapper .pop-icon path {
     fill: #000000;
+}
+
+/* =========================================
+   PORTRAIT PHONE — CONTACT POSITION
+========================================= */
+
+@media (max-width: 767px) and (orientation: portrait) {
+
+    .iphone {
+        position: relative;
+    }
+
+    .iphone > .home-contact-container {
+        position: relative;
+
+        top: auto;
+        bottom: auto;
+        left: auto;
+        right: auto;
+
+        transform: none;
+
+        align-self: center;
+        flex-shrink: 0;
+    }
+
+    .iphone > .home-popup-wrapper {
+        position: absolute;
+
+        left: 50%;
+        right: auto;
+        top: auto;
+
+        bottom: calc(
+            var(--contact-size) +
+            var(--contact-gap)
+        );
+
+        transform: translateX(-50%);
+    }
 }
