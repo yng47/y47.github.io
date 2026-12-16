@@ -7,8 +7,15 @@ if (art) {
     const HEIGHT = 98;
 
     const BLINK_INTERVAL = 3500;
-    const TURN_INTERVAL = 10000;
-    const TURN_DURATION = 700;
+    const TURN_MIN_DURATION = 550;
+    const TURN_MAX_DURATION = 850;
+
+    const FRONT_MIN_DURATION = 1000;
+    const FRONT_MAX_DURATION = 1500;
+
+    const FRONT_MIN_STEPS = 5;
+    const FRONT_CHANCE = 0.18;
+    const REVERSE_CHANCE = 0.20;
     const SWISH_DURATION = 50;
     const MOUSE_INTERVAL = 50;
     const DEAD_ZONE = 0.18;
@@ -285,32 +292,111 @@ if (art) {
 
     // AUTOMATIC MOBILE ROTATION
 
-    async function mobileTurn() {
+    let mobileTimer = null;
+    let mobileHeading = 1;
+    let mobileSteps = 0;
+
+    function randomRange(min, max) {
+        return Math.floor(min + Math.random() * (max - min));
+    }
+
+    function scheduleMobileTurn(wait = 800) {
+        clearTimeout(mobileTimer);
+
         if (
             desktop.matches ||
             reducedMotion.matches ||
-            document.hidden ||
-            switching ||
-            blinking ||
-            direction !== null
+            document.hidden
         ) return;
 
-        const available = [...faces[current].turns.keys()];
+        mobileTimer = setTimeout(mobileTurn, wait);
+    }
 
-        if (!available.length) return;
+    function mobileTurn() {
+        if (
+            desktop.matches ||
+            reducedMotion.matches ||
+            document.hidden
+        ) return;
 
-        const next = available[
-            Math.floor(Math.random() * available.length)
+        if (switching || blinking) {
+            scheduleMobileTurn(150);
+            return;
+        }
+
+        const turns = faces[current].turns;
+
+        if (!turns.size) {
+            scheduleMobileTurn(300);
+            return;
+        }
+
+        // Leave the frontal position.
+
+        if (direction === null) {
+            const available = [...turns.keys()];
+
+            mobileHeading = Math.random() < 0.5 ? -1 : 1;
+            mobileSteps = 0;
+
+            setDirection(
+                available[Math.floor(Math.random() * available.length)]
+            );
+
+            scheduleMobileTurn(
+                randomRange(TURN_MIN_DURATION, TURN_MAX_DURATION)
+            );
+
+            return;
+        }
+
+        // Occasionally return to the frontal position.
+
+        mobileSteps++;
+
+        if (
+            mobileSteps >= FRONT_MIN_STEPS &&
+            Math.random() < FRONT_CHANCE
+        ) {
+            setDirection(null);
+            mobileSteps = 0;
+
+            blink();
+
+            scheduleMobileTurn(
+                randomRange(FRONT_MIN_DURATION, FRONT_MAX_DURATION)
+            );
+
+            return;
+        }
+
+        // Occasionally reverse rotation direction.
+
+        if (Math.random() < REVERSE_CHANCE)
+            mobileHeading *= -1;
+
+        const index = directions.indexOf(direction);
+
+        const next = directions[
+            (index + mobileHeading + 16) % 16
         ];
 
-        setDirection(next);
+        const alternative = directions[
+            (index - mobileHeading + 16) % 16
+        ];
 
-        const id = animationId;
+        // Move only to a neighbouring position.
 
-        await delay(TURN_DURATION);
+        if (turns.has(next)) {
+            setDirection(next);
+        } else if (turns.has(alternative)) {
+            mobileHeading *= -1;
+            setDirection(alternative);
+        }
 
-        if (id === animationId)
-            setDirection(null);
+        scheduleMobileTurn(
+            randomRange(TURN_MIN_DURATION, TURN_MAX_DURATION)
+        );
     }
 
     // PROCEDURAL WIND TRANSITION
@@ -441,7 +527,11 @@ if (art) {
         });
 
         setInterval(blink, BLINK_INTERVAL);
-        setInterval(mobileTurn, TURN_INTERVAL);
+        scheduleMobileTurn();
+
+        desktop.addEventListener("change", () => scheduleMobileTurn());
+        reducedMotion.addEventListener("change", () => scheduleMobileTurn());
+        document.addEventListener("visibilitychange", () => scheduleMobileTurn());
 
         // Preload rotations after the rest of the page loads.
 
