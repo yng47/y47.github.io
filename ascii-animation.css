@@ -47,7 +47,7 @@
 
     font-family: "JetBrains Mono", monospace !important;
 
-    font-size: clamp(2.5px, 0.27vw, 3.4px);
+    font-size: 0.41vmin;
     font-weight: 500;
 
     line-height: 1;
@@ -75,53 +75,7 @@
     }
 
     50% {
-        transform: translateY(-7px);
-    }
-}
-
-
-/* =========================================
-   TABLET
-========================================= */
-
-@media (min-width: 768px) and (max-width: 1023px) {
-
-    .iphone .main-container .ascii-character {
-        top: 16%;
-        left: 56%;
-    }
-
-    .iphone .main-container .ascii-character__art {
-        font-size: clamp(1.8px, 0.24vw, 2.5px);
-    }
-}
-
-
-/* =========================================
-   MOBILE
-========================================= */
-
-@media (max-width: 767px) {
-
-    .iphone .main-container .ascii-character {
-        top: 16%;
-        left: 56%;
-    }
-
-    .iphone .main-container .ascii-character__art {
-        font-size: clamp(1.1px, 0.34vw, 1.6px);
-    }
-}
-
-
-/* =========================================
-   SHORT MOBILE SCREENS
-========================================= */
-
-@media (max-height: 670px) and (max-width: 480px) {
-
-    .iphone .main-container .ascii-character__art {
-        font-size: clamp(1px, 0.29vw, 1.35px);
+        transform: translateY(-0.65vmin);
     }
 }
 
