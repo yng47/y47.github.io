@@ -190,8 +190,8 @@ if (art) {
 
         const rows = firstFront.split("\n");
 
-        height = rows.length;
-        width = Math.max(...rows.map(row => row.length));
+        height = 90;
+        width = 168;
 
         art.textContent = normalize(firstFront);
 
