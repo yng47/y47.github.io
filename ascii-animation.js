@@ -38,18 +38,20 @@ if (art) {
                 blinking = true;
                 try {
                     art.textContent = halfFrame;
-                    await delay(55);
+                    await delay(35);
+
                     art.textContent = closedFrame;
-                    await delay(110);
+                    await delay(70);
+
                     art.textContent = halfFrame;
-                    await delay(65);
+                    await delay(40);
                 } finally {
                     art.textContent = openFrame;
                     blinking = false;
                 }
             }
 
-            setInterval(blink, 5000);
+            setInterval(blink, 3500);
         })
         .catch(console.error);
 }
