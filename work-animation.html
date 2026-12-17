@@ -1,298 +1,280 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8"> 
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Work</title>
-    <link rel="stylesheet" href="style.css">
-	
-	<link rel="icon" href="/img/y47icon.svg" type="image/svg+xml" sizes="any">
-	<link rel="icon" href="/img/y47icon.ico" sizes="32x32"> 
-	<link rel="apple-touch-icon" href="/img/y47icon.png">
-
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;900&display=swap" rel="stylesheet">
-	
+    <title>Animation — Y47</title>
+    <link rel="icon" href="img/y47icon.svg" type="image/svg+xml" sizes="any">
+    <link rel="icon" href="img/y47icon.ico" sizes="32x32">
+    <link rel="apple-touch-icon" href="img/y47icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&amp;family=Noto+Sans+JP:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="globals.css">
+    <link rel="stylesheet" href="portfolio.css">
+    <link rel="stylesheet" href="popup.css">
+    <script src="lang-switch.js" defer></script>
+    <script src="popup.js" defer></script>
+	<script src="scroll-top.js" defer></script>
 </head>
+<button id="scrollTopBtn"
+        class="scroll-top terminal-panel"
+        type="button"
+        aria-label="Scroll to top"
+        hidden>↑</button>
 <body class="work-page" id="animation-page">
+    <header class="site-header">
+        <a href="index.html" aria-label="Y47 homepage">
+            <img class="logo" src="img/logo-y47.svg" alt="Y47">
+        </a>
+        <div class="lang-switch-eng" aria-label="Language">
+            <button type="button" class="eng terminal-panel active" aria-pressed="true">Eng</button>
+            <button type="button" class="jp terminal-panel" aria-pressed="false" lang="ja">日本</button>
+        </div>
+    </header>
 
-    <a href="/" class="logo-back">
-        <img class="logo" src="img/logo-y47.svg" alt="Logo">
-    </a>
-	
-	<script src="lang-switch.js"></script>
-              <div class="lang-switch-eng" style="position: fixed; top: 2%; right: 2%; width: 4vh;">
-                <div class="eng">
-					<div class="rectangle-2"></div>
-					<div class="text-wrapper-3" style="font-size: 1.3vh;">Eng</div>
-				</div>
-                <div class="jp">
-                  <div class="rectangle-2"></div>
-                  <div class="text-wrapper-3" style="font-size: 1.3vh;">日本</div>
-                </div>
-              </div>
-            
-	<div class="contact-container">
-    <button type="button" id="menuBtn" class="contact-icon trigger-reset" style="background: none; border: none; cursor: pointer; padding: 0;">
-        <svg viewBox="0 2 30 28" xmlns="http://www.w3.org/2000/svg" width="24" height="24">
-            <path d="M16,16.8l13.8-9.2C29.2,5.5,27.3,4,25,4H7C4.7,4,2.8,5.5,2.2,7.6L16,16.8z" fill="black"></path>
-            <path d="M16.6,18.8C16.4,18.9,16.2,19,16,19s-0.4-0.1-0.6-0.2L2,9.9V23c0,2.8,2.2,5,5,5h18c2.8,0,5-2.2,5-5V9.9L16.6,18.8z" fill="black"></path>
+    <main class="work-main">
+        <nav class="work-nav" aria-label="Portfolio categories">
+                <a class="work-nav-link" href="work-archviz.html" data-key="menu_archviz">EVENT ARCHVIZ</a>
+                <a class="work-nav-link" href="work-animation.html" data-key="menu_animation" aria-current="page">ANIMATION</a>
+                <a class="work-nav-link" href="work-creative-art.html" data-key="menu_art">CREATIVE ART</a>
+                <a class="work-nav-link" href="ai-art.html" data-key="menu_ai">AI ART</a>
+        </nav>
+
+        <h1 class="work-title" data-key="menu_animation">ANIMATION</h1>
+
+        <div class="work-projects">
+            <article class="work-group work-group--portrait-first">
+                <section class="work-card terminal-panel">
+                    <h2 class="work-card-title">AOKI MV BREAKDOWN</h2>
+                    <div class="work-media work-media--portrait">
+                        <iframe src="https://player.vimeo.com/video/935780477?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+                                title="AOKI MV BREAKDOWN"
+                                loading="lazy"
+                                allow="autoplay; fullscreen; picture-in-picture"
+                                allowfullscreen></iframe>
+                    </div>
+                </section>
+                <section class="work-card terminal-panel">
+                    <h2 class="work-card-title">AOKI MV (main 3d artist)</h2>
+                    <div class="work-media">
+                        <iframe src="https://www.youtube.com/embed/COVqQjNzJD4"
+                                title="AOKI MV (main 3d artist)"
+                                loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen></iframe>
+                    </div>
+                </section>
+            </article>
+
+            <article class="work-group work-group--portrait-pair">
+                <section class="work-card terminal-panel">
+                    <h2 class="work-card-title">FREDDIE MERCURY ar</h2>
+                    <div class="work-media work-media--portrait">
+                        <iframe src="https://player.vimeo.com/video/935773839?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+                                title="FREDDIE MERCURY ar"
+                                loading="lazy"
+                                allow="autoplay; fullscreen; picture-in-picture"
+                                allowfullscreen></iframe>
+                    </div>
+                </section>
+                <section class="work-card terminal-panel">
+                    <h2 class="work-card-title">FREDDIE ar BREAKDOWN</h2>
+                    <div class="work-media work-media--portrait">
+                        <iframe src="https://player.vimeo.com/video/935775357?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+                                title="FREDDIE ar BREAKDOWN"
+                                loading="lazy"
+                                allow="autoplay; fullscreen; picture-in-picture"
+                                allowfullscreen></iframe>
+                    </div>
+                </section>
+            </article>
+
+            <article class="work-group work-group--portrait-pair">
+                <section class="work-card terminal-panel">
+                    <h2 class="work-card-title">MARRIOT FIREWORKS ar</h2>
+                    <div class="work-media work-media--portrait">
+                        <iframe src="https://player.vimeo.com/video/935777400?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+                                title="MARRIOT FIREWORKS ar"
+                                loading="lazy"
+                                allow="autoplay; fullscreen; picture-in-picture"
+                                allowfullscreen></iframe>
+                    </div>
+                </section>
+                <section class="work-card terminal-panel">
+                    <h2 class="work-card-title">MARRIOT BALLONS ar</h2>
+                    <div class="work-media work-media--portrait">
+                        <iframe src="https://player.vimeo.com/video/935777977?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+                                title="MARRIOT BALLONS ar"
+                                loading="lazy"
+                                allow="autoplay; fullscreen; picture-in-picture"
+                                allowfullscreen></iframe>
+                    </div>
+                </section>
+            </article>
+
+            <article class="work-group">
+                <section class="work-card terminal-panel">
+                    <h2 class="work-card-title">Particles (2D)</h2>
+                    <div class="work-media">
+                        <iframe src="https://player.vimeo.com/video/1198382327?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+                                title="Particles (2D)"
+                                loading="lazy"
+                                allow="autoplay; fullscreen; picture-in-picture"
+                                allowfullscreen></iframe>
+                    </div>
+                </section>
+                <section class="work-card terminal-panel">
+                    <h2 class="work-card-title">Particles AR</h2>
+                    <div class="work-media">
+                        <iframe src="https://player.vimeo.com/video/1198382287?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+                                title="Particles AR"
+                                loading="lazy"
+                                allow="autoplay; fullscreen; picture-in-picture"
+                                allowfullscreen></iframe>
+                    </div>
+                </section>
+            </article>
+
+            <article class="work-group work-group--portrait-first">
+                <section class="work-card terminal-panel">
+                    <h2 class="work-card-title">burj khalifa ar</h2>
+                    <div class="work-media work-media--portrait">
+                        <iframe src="https://player.vimeo.com/video/903744829?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+                                title="burj khalifa ar"
+                                loading="lazy"
+                                allow="autoplay; fullscreen; picture-in-picture"
+                                allowfullscreen></iframe>
+                    </div>
+                </section>
+                <section class="work-card terminal-panel">
+                    <h2 class="work-card-title">Saint PETERSBURG AR</h2>
+                    <div class="work-media">
+                        <iframe src="https://player.vimeo.com/video/935781000?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+                                title="Saint PETERSBURG AR"
+                                loading="lazy"
+                                allow="autoplay; fullscreen; picture-in-picture"
+                                allowfullscreen></iframe>
+                    </div>
+                </section>
+            </article>
+
+            <article class="work-group">
+                <section class="work-card terminal-panel">
+                    <h2 class="work-card-title">PLANE MV</h2>
+                    <div class="work-media">
+                        <iframe src="https://player.vimeo.com/video/935783631?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+                                title="PLANE MV"
+                                loading="lazy"
+                                allow="autoplay; fullscreen; picture-in-picture"
+                                allowfullscreen></iframe>
+                    </div>
+                </section>
+                <section class="work-card terminal-panel">
+                    <h2 class="work-card-title">PLANE MV BREAKDOWN</h2>
+                    <div class="work-media">
+                        <iframe src="https://player.vimeo.com/video/935782781?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+                                title="PLANE MV BREAKDOWN"
+                                loading="lazy"
+                                allow="autoplay; fullscreen; picture-in-picture"
+                                allowfullscreen></iframe>
+                    </div>
+                </section>
+            </article>
+
+            <article class="work-group">
+                <section class="work-card terminal-panel">
+                    <h2 class="work-card-title">yandex food opener</h2>
+                    <div class="work-media">
+                        <iframe src="https://player.vimeo.com/video/646360227?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+                                title="yandex food opener"
+                                loading="lazy"
+                                allow="autoplay; fullscreen; picture-in-picture"
+                                allowfullscreen></iframe>
+                    </div>
+                </section>
+                <section class="work-card terminal-panel">
+                    <h2 class="work-card-title">project 15-1</h2>
+                    <div class="work-media">
+                        <iframe src="https://player.vimeo.com/video/560004468?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+                                title="project 15-1"
+                                loading="lazy"
+                                allow="autoplay; fullscreen; picture-in-picture"
+                                allowfullscreen></iframe>
+                    </div>
+                </section>
+            </article>
+
+            <article class="work-group">
+                <section class="work-card terminal-panel">
+                    <h2 class="work-card-title">cyberlegacy cybercup opener</h2>
+                    <div class="work-media">
+                        <iframe src="https://player.vimeo.com/video/442801791?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+                                title="cyberlegacy cybercup opener"
+                                loading="lazy"
+                                allow="autoplay; fullscreen; picture-in-picture"
+                                allowfullscreen></iframe>
+                    </div>
+                </section>
+                <section class="work-card terminal-panel">
+                    <h2 class="work-card-title">Qantas logo reveal</h2>
+                    <div class="work-media">
+                        <iframe src="https://player.vimeo.com/video/875094210?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+                                title="Qantas logo reveal"
+                                loading="lazy"
+                                allow="autoplay; fullscreen; picture-in-picture"
+                                allowfullscreen></iframe>
+                    </div>
+                </section>
+            </article>
+        </div>
+
+        <nav class="work-next" aria-label="Next portfolio category">
+            <a class="work-nav-link" href="work-creative-art.html">
+                <span data-key="next_creative_art">CREATIVE ART</span><span aria-hidden="true"> →</span>
+            </a>
+        </nav>
+    </main>
+
+    <footer class="work-footer">
+        <div class="work-contact">
+            <button type="button" id="menuBtn" class="work-contact-toggle terminal-panel"
+                    aria-expanded="false" aria-controls="popupMenu">
+                <span class="contact-toggle-marker" aria-hidden="true">▸</span>
+                <span data-key="contact">Contact</span>
+            </button>
+            <div id="popupMenu" class="work-contact-panel terminal-panel" hidden>
+                <a href="https://t.me/yng_47" target="_blank" rel="noopener noreferrer">
+                    <svg class="contact-link-icon" viewBox="2 4 26 22" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid" aria-hidden="true" focusable="false">
+            <path d="M4.69506 13.5888C12.0802 10.3398 21.6372 6.37873 22.9564 5.83048C26.4169 4.39552 27.4787 4.67053 26.9493 7.84835C26.5691 10.1324 25.472 17.6945 24.5976 22.4013C24.0788 25.1924 22.9147 25.5233 21.0843 24.3157C20.204 23.7346 15.7611 20.7965 14.7968 20.1066C13.9165 19.4779 12.7025 18.7216 14.225 17.232C14.7668 16.7014 18.3184 13.3102 21.0854 10.6707C21.448 10.324 20.9926 9.75458 20.5742 10.0325C16.8446 12.5058 11.6736 15.9387 11.0155 16.3858C10.0212 17.061 9.06634 17.3707 7.35226 16.8783C6.05716 16.5063 4.79202 16.0626 4.2996 15.8934C2.40336 15.2423 2.85347 14.3991 4.69506 13.5888Z" fill="currentColor"></path>
         </svg>
-    </button>
-</div>
-	
-<aside class="group-label">
-    <a href="work-archviz.html" class="nav-link archviz-link" data-key="menu_archviz">ARCHVIZ</a>
-    <a href="work-animation.html" class="nav-link animation-link" data-key="menu_animation">ANIMATION</a>
-    <a href="work-creative-art.html" class="nav-link creative-link" data-key="menu_art">CREATIVE ART</a>
-	<a href="ai-art.html" class="nav-link ai-link" data-key="menu_ai">AI ART</a>
-</aside>
-
-    <div class="portfolio-container">
-            <div class="group-content">
-			
-<article class="project-entry"> <!-- PROJECT 1 PROJECT 1 PROJECT 1 PROJECT 1 PROJECT 1 PROJECT 1 PROJECT 1 PROJECT 1 PROJECT 1 PROJECT 1 PROJECT 1 PROJECT 1 -->
-    <div class="media-row">
-        
-        <div class="video-unit">
-          <h3 class="text-wrapper-2 project-title">AOKI MV BREAKDOWN</h3>
-            <div class="main-display vertical">
-                <iframe src="https://player.vimeo.com/video/935780477?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" loading="lazy" 
-                frameborder="0" allow="autoplay; fullscreen; picture-in-picture" 
-                title="Vimeo Video"></iframe>
-            </div>
-        </div>
-
-        <div class="video-unit">
-          <h3 class="text-wrapper-2 project-title">AOKI MV (main 3d artist)</h3>
-            <div class="main-display">
-                <iframe 
-				src="https://www.youtube.com/embed/COVqQjNzJD4" 
-				title="YouTube video player" 
-				frameborder="0" 
-				allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-				referrerpolicy="strict-origin-when-cross-origin" 
-				allowfullscreen 
-				loading="lazy">
-				</iframe>
-            </div>
-        </div>
-
-    </div>
-</article>
-
-<article class="project-entry"> <!-- PROJECT 2 PROJECT 2 PROJECT 2 PROJECT 2 PROJECT 2 PROJECT 2 PROJECT 2 PROJECT 2 PROJECT 2 PROJECT 2 PROJECT 2 PROJECT 2 -->
-    <div class="media-row">
-        
-        <div class="video-unit">
-          <h3 class="text-wrapper-2 project-title">FREDDIE MERCURY ar</h3>
-            <div class="main-display vertical">
-                <iframe src="https://player.vimeo.com/video/935773839?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" loading="lazy" 
-                frameborder="0" allow="autoplay; fullscreen; picture-in-picture" 
-                title="Vimeo Video"></iframe>
-            </div>
-        </div>
-
-        <div class=" video-unit">
-          <h3 class="text-wrapper-2 project-title">FREDDIE ar BREAKDOWN</h3>
-            <div class="main-display vertical">
-                <iframe src="https://player.vimeo.com/video/935775357?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" loading="lazy" 
-                frameborder="0" allow="autoplay; fullscreen; picture-in-picture" 
-                title="Vimeo Video"></iframe>
-            </div>
-        </div>
-
-    </div>
-</article>
-
-<article class="project-entry"> <!-- PROJECT 3 PROJECT 3 PROJECT 3 PROJECT 3 PROJECT 3 PROJECT 3 PROJECT 3 PROJECT 3 PROJECT 3 PROJECT 3 PROJECT 3 PROJECT 3 -->
-    <div class="media-row">
-        
-        <div class=" video-unit">
-          <h3 class="text-wrapper-2 project-title">MARRIOT FIREWORKS ar</h3>
-            <div class="main-display vertical">
-                <iframe src="https://player.vimeo.com/video/935777400?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" loading="lazy" 
-                frameborder="0" allow="autoplay; fullscreen; picture-in-picture" 
-                title="Vimeo Video"></iframe>
-            </div>
-        </div>
-
-        <div class=" video-unit">
-          <h3 class="text-wrapper-2 project-title">MARRIOT BALLONS ar</h3>
-            <div class="main-display vertical">
-                <iframe src="https://player.vimeo.com/video/935777977?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" loading="lazy" 
-                frameborder="0" allow="autoplay; fullscreen; picture-in-picture" 
-                title="Vimeo Video"></iframe>
-            </div>
-        </div>
-
-    </div>
-</article>
-
-<article class="project-entry"> <!-- PROJECT 3.5 PROJECT 3.5 PROJECT 3.5 PROJECT 3.5 PROJECT 3.5 PROJECT 3.5 PROJECT 3.5 PROJECT 3.5 PROJECT 3.5 PROJECT 3.5  -->
-    <div class="media-row">
-        
-        <div class=" video-unit">
-          <h3 class="text-wrapper-2 project-title">Particles (2D)</h3>
-            <div class="main-display">
-                <iframe src="https://player.vimeo.com/video/https://vimeo.com/1198382327?fl=ip&fe=ec?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" loading="lazy" 
-                frameborder="0" allow="autoplay; fullscreen; picture-in-picture" 
-                title="Vimeo Video"></iframe>
-            </div>
-        </div>
-
-        <div class=" video-unit">
-          <h3 class="text-wrapper-2 project-title">Particles AR</h3>
-            <div class="main-display">
-                <iframe src="https://player.vimeo.com/video/1198382287?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" loading="lazy" 
-                frameborder="0" allow="autoplay; fullscreen; picture-in-picture" 
-                title="Vimeo Video"></iframe>
-            </div>
-        </div>
-
-    </div>
-</article>
-				
-<article class="project-entry"> <!-- PROJECT 4 PROJECT 4 PROJECT 4 PROJECT 4 PROJECT 4 PROJECT 4 PROJECT 4 PROJECT 4 PROJECT 4 PROJECT 4 PROJECT 4 PROJECT 4 -->
-    <div class="media-row">
-        
-        <div class=" video-unit">
-          <h3 class="text-wrapper-2 project-title">burj khalifa ar</h3>
-            <div class="main-display vertical">
-                <iframe src="https://player.vimeo.com/video/903744829?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" loading="lazy" 
-                frameborder="0" allow="autoplay; fullscreen; picture-in-picture" 
-                title="Vimeo Video"></iframe>
-            </div>
-        </div>
-
-        <div class=" video-unit">
-          <h3 class="text-wrapper-2 project-title">Saint PETERSBURG AR</h3>
-            <div class="main-display">
-                <iframe src="https://player.vimeo.com/video/935781000?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" loading="lazy" 
-                frameborder="0" allow="autoplay; fullscreen; picture-in-picture" 
-                title="Vimeo Video"></iframe>
-            </div>
-        </div>
-
-    </div>
-</article>
-
-<article class="project-entry"> <!-- PROJECT 5 PROJECT 5 PROJECT 5 PROJECT 5 PROJECT 5 PROJECT 5 PROJECT 5 PROJECT 5 PROJECT 5 PROJECT 5 PROJECT 5 PROJECT 5 -->
-    <div class="media-row">
-        
-        <div class=" video-unit">
-          <h3 class="text-wrapper-2 project-title">PLANE MV</h3>
-            <div class="main-display">
-                <iframe src="https://player.vimeo.com/video/935783631?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" loading="lazy" 
-                frameborder="0" allow="autoplay; fullscreen; picture-in-picture" 
-                title="Vimeo Video"></iframe>
-            </div>
-        </div>
-
-        <div class=" video-unit">
-          <h3 class="text-wrapper-2 project-title">PLANE MV BREAKDOWN</h3>
-            <div class="main-display">
-                <iframe src="https://player.vimeo.com/video/935782781?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" loading="lazy" 
-                frameborder="0" allow="autoplay; fullscreen; picture-in-picture" 
-                title="Vimeo Video"></iframe>
-            </div>
-        </div>
-
-    </div>
-</article>
-
-<article class="project-entry"> <!-- PROJECT 6 PROJECT 6 PROJECT 6 PROJECT 6 PROJECT 6 PROJECT 6 PROJECT 6 PROJECT 6 PROJECT 6 PROJECT 6 PROJECT 6 PROJECT 6 -->
-    <div class="media-row">
-        
-        <div class=" video-unit">
-          <h3 class="text-wrapper-2 project-title">yandex food opener</h3>
-            <div class="main-display">
-                <iframe src="https://player.vimeo.com/video/646360227?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" loading="lazy" 
-                frameborder="0" allow="autoplay; fullscreen; picture-in-picture" 
-                title="Vimeo Video"></iframe>
-            </div>
-        </div>
-
-        <div class=" video-unit">
-          <h3 class="text-wrapper-2 project-title">project 15-1</h3>
-            <div class="main-display">
-                <iframe src="https://player.vimeo.com/video/560004468?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" loading="lazy" 
-                frameborder="0" allow="autoplay; fullscreen; picture-in-picture" 
-                title="Vimeo Video"></iframe>
-            </div>
-        </div>
-
-    </div>
-</article>
-
-<article class="project-entry"> <!-- PROJECT 7 PROJECT 7 PROJECT 7 PROJECT 7 PROJECT 7 PROJECT 7 PROJECT 7 PROJECT 7 PROJECT 7 PROJECT 7 PROJECT 7 PROJECT 7 -->
-    <div class="media-row">
-        
-        <div class=" video-unit">
-          <h3 class="text-wrapper-2 project-title">cyberlegacy cybercup opener</h3>
-            <div class="main-display">
-                <iframe src="https://player.vimeo.com/video/442801791?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" loading="lazy" 
-                frameborder="0" allow="autoplay; fullscreen; picture-in-picture" 
-                title="Vimeo Video"></iframe>
-            </div>
-        </div>
-
-        <div class=" video-unit">
-          <h3 class="text-wrapper-2 project-title">Qantas logo reveal</h3>
-            <div class="main-display">
-                <iframe src="https://player.vimeo.com/video/875094210?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" loading="lazy" 
-                frameborder="0" allow="autoplay; fullscreen; picture-in-picture" 
-                title="Vimeo Video"></iframe>
-            </div>
-        </div>
-
-    </div>
-</article>
-				
-            </div>
-        
-		
-		<div class="page-transition">
-    <a href="/work-creative-art" class="text-wrapper-2">TO THE CREATIVE ART</a>
-</div>
-<div class="popup-wrapper">
-    <div id="popupMenu" class="popup-container">
-        <div class="menu-content">
-    <a href="https://t.me/yng_47" target="_blank">
-        <svg class="pop-icon" viewBox="2 4 26 22" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid">
-            <path d="M4.69506 13.5888C12.0802 10.3398 21.6372 6.37873 22.9564 5.83048C26.4169 4.39552 27.4787 4.67053 26.9493 7.84835C26.5691 10.1324 25.472 17.6945 24.5976 22.4013C24.0788 25.1924 22.9147 25.5233 21.0843 24.3157C20.204 23.7346 15.7611 20.7965 14.7968 20.1066C13.9165 19.4779 12.7025 18.7216 14.225 17.232C14.7668 16.7014 18.3184 13.3102 21.0854 10.6707C21.448 10.324 20.9926 9.75458 20.5742 10.0325C16.8446 12.5058 11.6736 15.9387 11.0155 16.3858C10.0212 17.061 9.06634 17.3707 7.35226 16.8783C6.05716 16.5063 4.79202 16.0626 4.2996 15.8934C2.40336 15.2423 2.85347 14.3991 4.69506 13.5888Z" fill="black"></path>
+    
+                    <span>Telegram</span>
+                </a>
+                <a href="https://www.instagram.com/young_47_/" target="_blank" rel="noopener noreferrer">
+                    <svg class="contact-link-icon" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid" aria-hidden="true" focusable="false">
+            <path d="M9.99805 3C6.13905 3 3 6.14195 3 10.002V20.002C3 23.861 6.14195 27 10.002 27H20.002C23.861 27 27 23.858 27 19.998V9.99805C27 6.13905 23.858 3 19.998 3H9.99805ZM22 7C22.552 7 23 7.448 23 8C23 8.552 22.552 9 22 9C21.448 9 21 8.552 21 8C21 7.448 21.448 7 22 7ZM15 9C18.309 9 21 11.691 21 15C21 18.309 18.309 21 15 21C11.691 21 9 18.309 9 15C9 11.691 11.691 9 15 9ZM15 11C13.9391 11 12.9217 11.4214 12.1716 12.1716C11.4214 12.9217 11 13.9391 11 15C11 16.0609 11.4214 17.0783 12.1716 17.8284C12.9217 18.5786 13.9391 19 15 19C16.0609 19 17.0783 18.5786 17.8284 17.8284C18.5786 17.0783 19 16.0609 19 15C19 13.9391 18.5786 12.9217 17.8284 12.1716C17.0783 11.4214 16.0609 11 15 11V11Z" fill="currentColor"></path>
         </svg>
-    </a>
-
-    <a href="https://www.instagram.com/young_47_/">
-        <svg class="pop-icon" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid">
-            <path d="M9.99805 3C6.13905 3 3 6.14195 3 10.002V20.002C3 23.861 6.14195 27 10.002 27H20.002C23.861 27 27 23.858 27 19.998V9.99805C27 6.13905 23.858 3 19.998 3H9.99805ZM22 7C22.552 7 23 7.448 23 8C23 8.552 22.552 9 22 9C21.448 9 21 8.552 21 8C21 7.448 21.448 7 22 7ZM15 9C18.309 9 21 11.691 21 15C21 18.309 18.309 21 15 21C11.691 21 9 18.309 9 15C9 11.691 11.691 9 15 9ZM15 11C13.9391 11 12.9217 11.4214 12.1716 12.1716C11.4214 12.9217 11 13.9391 11 15C11 16.0609 11.4214 17.0783 12.1716 17.8284C12.9217 18.5786 13.9391 19 15 19C16.0609 19 17.0783 18.5786 17.8284 17.8284C18.5786 17.0783 19 16.0609 19 15C19 13.9391 18.5786 12.9217 17.8284 12.1716C17.0783 11.4214 16.0609 11 15 11V11Z" fill="black"></path>
+    
+                    <span>Instagram</span>
+                </a>
+                <a href="mailto:kryuchkov.design@gmail.com">
+                    <svg class="contact-link-icon" viewBox="2 4 28 24" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid" aria-hidden="true" focusable="false">
+            <path d="M16,16.8l13.8-9.2C29.2,5.5,27.3,4,25,4H7C4.7,4,2.8,5.5,2.2,7.6L16,16.8z" fill="currentColor"></path>
+            <path d="M16.6,18.8C16.4,18.9,16.2,19,16,19s-0.4-0.1-0.6-0.2L2,9.9V23c0,2.8,2.2,5,5,5h18c2.8,0,5-2.2,5-5V9.9L16.6,18.8z" fill="currentColor"></path>
         </svg>
-    </a>
-
-    <a href="mailto:kryuchkov.design@gmail.com">
-        <svg class="pop-icon" viewBox="2 4 28 24" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid">
-            <path d="M16,16.8l13.8-9.2C29.2,5.5,27.3,4,25,4H7C4.7,4,2.8,5.5,2.2,7.6L16,16.8z" fill="black"></path>
-            <path d="M16.6,18.8C16.4,18.9,16.2,19,16,19s-0.4-0.1-0.6-0.2L2,9.9V23c0,2.8,2.2,5,5,5h18c2.8,0,5-2.2,5-5V9.9L16.6,18.8z" fill="black"></path>
-        </svg>
-    </a>
-
-	<a href="https://github.com/yng47" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
-    <svg class="pop-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid">
-        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" fill="black"></path>
+    
+                    <span data-key="contact_email">Email</span>
+                </a>
+                <a href="https://github.com/yng47" target="_blank" rel="noopener noreferrer">
+                    <svg class="contact-link-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid" aria-hidden="true" focusable="false">
+        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" fill="currentColor"></path>
     </svg>
-</a>
-		</div>
-    </div>
-  </div>
-    </div>
-	<script src="popup.js"></script>
-	<script src="mediablur.js"></script>
-    <script src="slideshow.js"></script>
+
+                    <span>GitHub</span>
+                </a>
+            </div>
+        </div>
+    </footer>
 </body>
 </html>
-
-
-
-

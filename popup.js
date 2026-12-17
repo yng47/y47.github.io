@@ -1,22 +1,34 @@
-const menuBtn = document.getElementById('menuBtn');
-const popupMenu = document.getElementById('popupMenu');  
+(() => {
+    const button = document.getElementById("menuBtn");
+    const panel = document.getElementById("popupMenu");
 
-menuBtn.addEventListener('click', (e) => {
-    popupMenu.classList.toggle('show');
-    // Toggle the active class on the button itself
-    menuBtn.classList.toggle('active');
-     
-    e.stopPropagation();
-}); 
+    if (!button || !panel) return;
 
-document.addEventListener('click', (event) => {
-    if (!popupMenu.contains(event.target)) {
-        popupMenu.classList.remove('show');
-        // Remove the active class when clicking outside
-        menuBtn.classList.remove('active');
+    // Legacy pages use .show, new pages use hidden as well.
+    const usesHidden = panel.hasAttribute("hidden");
+    const isOpen = () => panel.classList.contains("show");
+
+    function setOpen(open) {
+        panel.classList.toggle("show", open);
+        button.classList.toggle("active", open);
+        button.setAttribute("aria-expanded", String(open));
+        if (usesHidden) panel.hidden = !open;
     }
 
-});
+    setOpen(false);
 
+    button.addEventListener("click", () => setOpen(!isOpen()));
 
+    document.addEventListener("click", event => {
+        if (isOpen() && !panel.contains(event.target) && !button.contains(event.target)) {
+            setOpen(false);
+        }
+    });
 
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && isOpen()) {
+            setOpen(false);
+            button.focus();
+        }
+    });
+})();

@@ -1,189 +1,179 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta charset="utf-8" />
-	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="globals.css" />
-    <link rel="stylesheet" href="styleguide.css" />
-    <link rel="stylesheet" href="style.css" />
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Y47 — Portfolio</title>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link rel="stylesheet" href="ascii-animation.css" />
+	<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="globals.css">
+	<link rel="stylesheet" href="ascii-animation.css">
+	<link rel="stylesheet" href="style.css">
+    <link rel="icon" href="img/y47icon.svg" type="image/svg+xml">
+    <link rel="icon" href="img/y47icon.ico" sizes="32x32">
+    <link rel="apple-touch-icon" href="img/y47icon.png">
+</head>
 
-	<link rel="icon" href="/img/y47icon.svg" type="image/svg+xml" sizes="any">
-	<link rel="icon" href="/img/y47icon.ico" sizes="32x32">
-	<link rel="apple-touch-icon" href="/img/y47icon.png">
-  </head>
-  <body>
-    <div class="iphone">
-      <div class="main-container">
-        <div class="background-graphic"><img class="logo" src="img/logo-y47.svg" /></div>
-        <div class="divider">
-          <div class="top">
-            <div class="skills">
-              <div class="background-graphic-s"></div>
-              <div class="div">
-                <div class="frame"><div class="text-wrapper" data-key="skills_title">Skills</div></div>
-                <div class="skill-list">
-                  <div class="frame-2">
-                    <img class="img" src="img/archviz_icon.svg" />
-                    <div class="text-wrapper-2" data-key="skill_archviz">ARCHVIZ</div>
-                  </div>
-                  <div class="frame-2">
-                    <img class="img" src="img/3d2dmotion_icon.svg" />
-                    <div class="text-wrapper-2" data-key="skill_motion">3D / 2D MOTION</div>
-                  </div>
-                  <div class="frame-2">
-                    <img class="img" src="img/3danimator_icon.svg" />
-                    <div class="text-wrapper-2" data-key="skill_animator">3D ANIMATOR</div>
-                  </div>
-                  <div class="frame-2">
-                    <img class="img" src="img/xrarvr_icon.svg" />
-                    <p class="text-wrapper-2" data-key="skill_xr">XR / AR / VR</p>
-                  </div>
-                  <div class="frame-2">
-                    <img class="img" src="img/3dvfx_icon.svg" />
-                    <div class="text-wrapper-2" data-key="skill_vfx">3D VFX</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="sidebar">
-              <div class="lang-switch-eng">
-                <div class="eng">
-					<div class="rectangle-2"></div>
-					<div class="text-wrapper-3">Eng</div>
-				</div>
-                <div class="jp">
-                  <div class="rectangle-2"></div>
-                  <div class="text-wrapper-3">日本</div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="mid">
-            <div class="element-generalist" data-key="role_generalist">3DCG<br>GENERALIST</div>
-          </div>
-		  <div class="bottom">
-			<div class="software_list">
-				<div class="sl_img_frame">
-					<img class="icon" src="img/slicon1.svg" alt="slicon1" />
-					<div class="software-desc text-wrapper-3">Cinema 4D</div>
-				</div>
-				<div class="sl_img_frame">
-					<img class="icon" src="img/slicon2.svg" alt="slicon2" />
-					<div class="software-desc text-wrapper-3">After Effects</div>
-				</div>
-				<div class="sl_img_frame">
-					<img class="icon" src="img/slicon3.svg" alt="slicon3" />
-					<div class="software-desc text-wrapper-3">Unreal Engine</div>
-				</div>
-			</div>
-		  </div>
+<body class="home-page">
+
+    <header class="site-header">
+
+        <a href="index.html">
+            <img class="logo" src="img/logo-y47.svg" alt="Y47">
+        </a>
+
+        <div class="lang-switch-eng">
+            <button type="button" class="eng terminal-panel">Eng</button>
+            <button type="button" class="jp terminal-panel">日本</button>
         </div>
-        <div class="ascii-character">
-            <pre class="ascii-character__art"></pre>
+
+    </header>
+
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-heading">
+                <h1 data-key="role_generalist">3DCG GENERALIST</h1>
+            </div>
+
+            <div class="ascii-character">
+                <pre class="ascii-character__art"></pre>
+            </div>
+
+            <section class="skills" aria-label="Skills">
+
+                <ul class="skill-list">
+
+                    <li>
+                        <span data-key="skill_archviz">ARCHVIZ</span>
+                    </li>
+
+                    <li>
+                        <span data-key="skill_motion">3D / 2D MOTION</span>
+                    </li>
+
+                    <li>
+                        <span data-key="skill_animator">3D ANIMATOR</span>
+                    </li>
+
+                    <li>
+                        <span data-key="skill_xr">XR / AR / VR</span>
+                    </li>
+
+                    <li>
+                        <span data-key="skill_vfx">3D VFX</span>
+                    </li>
+
+                </ul>
+
+            </section>
+
+        </section>
+		
+		<div class="portfolio-slot">
+        <div class="portfolio-space">
+            <nav class="portfolio">
+
+            <a class="portfolio-item terminal-panel" href="work-archviz.html">
+                <div class="portfolio-preview">
+                    <img src="img/portfolio/webp/arch2.webp"
+                         srcset="img/portfolio/webp/arch1.webp 320w,
+                                 img/portfolio/webp/arch2.webp 640w,
+                                 img/portfolio/webp/arch3.webp 960w"
+                         sizes="(orientation: portrait) and (min-height: 780px) min(43vw, 240px), 25vw"
+                         alt="Event Archviz"
+                         decoding="async">
+                </div>
+                <span data-key="menu_archviz">EVENT ARCHVIZ</span>
+            </a>
+
+            <a class="portfolio-item terminal-panel" href="work-animation.html">
+                <div class="portfolio-preview">
+                    <img src="img/portfolio/webp/anim2.webp"
+                         srcset="img/portfolio/webp/anim1.webp 320w,
+                                 img/portfolio/webp/anim2.webp 640w,
+                                 img/portfolio/webp/anim3.webp 960w"
+                         sizes="(orientation: portrait) and (min-height: 780px) min(43vw, 240px), 25vw"
+                         alt="Animation"
+                         decoding="async">
+                </div>
+                <span data-key="menu_animation">ANIMATION</span>
+            </a>
+
+            <a class="portfolio-item terminal-panel" href="work-creative-art.html">
+                <div class="portfolio-preview">
+                    <img src="img/portfolio/webp/art2.webp"
+                         srcset="img/portfolio/webp/art1.webp 320w,
+                                 img/portfolio/webp/art2.webp 640w,
+                                 img/portfolio/webp/art3.webp 960w"
+                         sizes="(orientation: portrait) and (min-height: 780px) min(43vw, 240px), 25vw"
+                         alt="Creative Art"
+                         decoding="async">
+                </div>
+                <span data-key="menu_art">CREATIVE ART</span>
+            </a>
+
+            <a class="portfolio-item terminal-panel" href="ai-art.html">
+                <div class="portfolio-preview">
+                    <img src="img/portfolio/webp/ai2.webp"
+                         srcset="img/portfolio/webp/ai1.webp 320w,
+                                 img/portfolio/webp/ai2.webp 640w,
+                                 img/portfolio/webp/ai3.webp 960w"
+                         sizes="(orientation: portrait) and (min-height: 780px) min(43vw, 240px), 25vw"
+                         alt="AI Art"
+                         decoding="async">
+                </div>
+                <span data-key="menu_ai">AI ART</span>
+            </a>
+
+			</nav>
         </div>
-      </div>
-<div class="menu-container">
-
-  <div class="menu-item">
-  <a href="/work-archviz" class="menu-link">
-    <div class="menuframe">
-      <div class="bg-default" style="background-image: url('img/event_archviz.jpg');"></div>
-      <div class="bg-hover" style="background-image: url('img/event_archviz_c.jpg');"></div>
-    </div>
-  </a>
-    <div class="menu-title" data-key="menu_archviz">EVENT ARCHVIZ</div>
-	</div>
-
-
-
-  <div class="menu-item">
-  <a href="/work-animation" class="menu-link">
-    <div class="menuframe">
-      <div class="bg-default" style="background-image: url('img/animation.jpg');"></div>
-      <div class="bg-hover" style="background-image: url('img/animation_c.jpg');"></div>
-    </div>
-  </a>
-    <div class="menu-title" data-key="menu_animation">ANIMATION</div>
-  </div>
-
-
-
-  <div class="menu-item">
-  <a href="/work-creative-art" class="menu-link">
-    <div class="menuframe">
-      <div class="bg-default" style="background-image: url('img/creative_art.jpg');"></div>
-      <div class="bg-hover" style="background-image: url('img/creative_art_c.jpg');"></div>
-    </div>
-  </a>
-    <div class="menu-title" data-key="menu_art">CREATIVE ART</div>
-  </div>
-
- <div class="menu-item">
-  <a href="/ai-art" class="menu-link">
-    <div class="menuframe">
-      <div class="bg-default" style="background-image: url('img/ai_art.jpg');"></div>
-      <div class="bg-hover" style="background-image: url('img/ai_art_c.jpg');"></div>
-    </div>
-  </a>
-    <div class="menu-title" data-key="menu_ai">AI ART</div>
-  </div>
-
-</div>
-
-
-
-<div class="contact-container home-contact-container">
-    <button type="button" id="menuBtn" class="contact-icon trigger-reset" style="background: none; border: none; cursor: pointer; padding: 0;">
-        <svg viewBox="0 2 30 28" xmlns="http://www.w3.org/2000/svg" width="24" height="24">
-            <path d="M16,16.8l13.8-9.2C29.2,5.5,27.3,4,25,4H7C4.7,4,2.8,5.5,2.2,7.6L16,16.8z" fill="black"></path>
-            <path d="M16.6,18.8C16.4,18.9,16.2,19,16,19s-0.4-0.1-0.6-0.2L2,9.9V23c0,2.8,2.2,5,5,5h18c2.8,0,5-2.2,5-5V9.9L16.6,18.8z" fill="black"></path>
-        </svg>
-    </button>
-</div>
-
-<div class="popup-wrapper home-popup-wrapper">
-    <div id="popupMenu" class="popup-container">
-        <div class="menu-content">
-    <a href="https://t.me/yng_47" target="_blank">
-        <svg class="pop-icon" viewBox="2 4 26 22" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid">
-            <path d="M4.69506 13.5888C12.0802 10.3398 21.6372 6.37873 22.9564 5.83048C26.4169 4.39552 27.4787 4.67053 26.9493 7.84835C26.5691 10.1324 25.472 17.6945 24.5976 22.4013C24.0788 25.1924 22.9147 25.5233 21.0843 24.3157C20.204 23.7346 15.7611 20.7965 14.7968 20.1066C13.9165 19.4779 12.7025 18.7216 14.225 17.232C14.7668 16.7014 18.3184 13.3102 21.0854 10.6707C21.448 10.324 20.9926 9.75458 20.5742 10.0325C16.8446 12.5058 11.6736 15.9387 11.0155 16.3858C10.0212 17.061 9.06634 17.3707 7.35226 16.8783C6.05716 16.5063 4.79202 16.0626 4.2996 15.8934C2.40336 15.2423 2.85347 14.3991 4.69506 13.5888Z" fill="black"></path>
-        </svg>
-    </a>
-
-    <a href="https://www.instagram.com/young_47_/">
-        <svg class="pop-icon" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid">
-            <path d="M9.99805 3C6.13905 3 3 6.14195 3 10.002V20.002C3 23.861 6.14195 27 10.002 27H20.002C23.861 27 27 23.858 27 19.998V9.99805C27 6.13905 23.858 3 19.998 3H9.99805ZM22 7C22.552 7 23 7.448 23 8C23 8.552 22.552 9 22 9C21.448 9 21 8.552 21 8C21 7.448 21.448 7 22 7ZM15 9C18.309 9 21 11.691 21 15C21 18.309 18.309 21 15 21C11.691 21 9 18.309 9 15C9 11.691 11.691 9 15 9ZM15 11C13.9391 11 12.9217 11.4214 12.1716 12.1716C11.4214 12.9217 11 13.9391 11 15C11 16.0609 11.4214 17.0783 12.1716 17.8284C12.9217 18.5786 13.9391 19 15 19C16.0609 19 17.0783 18.5786 17.8284 17.8284C18.5786 17.0783 19 16.0609 19 15C19 13.9391 18.5786 12.9217 17.8284 12.1716C17.0783 11.4214 16.0609 11 15 11V11Z" fill="black"></path>
-        </svg>
-    </a>
-
-    <a href="mailto:kryuchkov.design@gmail.com">
-        <svg class="pop-icon" viewBox="2 4 28 24" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid">
-            <path d="M16,16.8l13.8-9.2C29.2,5.5,27.3,4,25,4H7C4.7,4,2.8,5.5,2.2,7.6L16,16.8z" fill="black"></path>
-            <path d="M16.6,18.8C16.4,18.9,16.2,19,16,19s-0.4-0.1-0.6-0.2L2,9.9V23c0,2.8,2.2,5,5,5h18c2.8,0,5-2.2,5-5V9.9L16.6,18.8z" fill="black"></path>
-        </svg>
-    </a>
-
-	<a href="https://github.com/yng47" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
-    <svg class="pop-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid">
-        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" fill="black"></path>
-    </svg>
-</a>
 		</div>
-    </div>
-  </div>
-</div>
 
+        <section class="software">
 
+            <ul class="software-list">
 
+                <li>
+                    <img src="img/slicon1.svg" alt="">
+                    <span>Cinema 4D</span>
+                </li>
 
-<script src="lang-switch.js"></script>
-	<script src="menu-tap.js"></script>
-    <script src="popup.js"></script>
-	<script src="ascii-animation.js"></script>
-  </body>
+                <li>
+                    <img src="img/slicon2.svg" alt="">
+                    <span>After Effects</span>
+                </li>
+
+                <li>
+                    <img src="img/slicon3.svg" alt="">
+                    <span>Unreal Engine</span>
+                </li>
+
+            </ul>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+
+        <details class="contact-container">
+            <summary>Contact</summary>
+
+            <a href="https://t.me/yng_47">Telegram</a>
+            <a href="https://www.instagram.com/young_47_/">Instagram</a>
+            <a href="mailto:kryuchkov.design@gmail.com">Email</a>
+            <a href="https://github.com/yng47">GitHub</a>
+
+        </details>
+
+    </footer>
+
+    <script src="lang-switch.js" defer></script>
+    <script src="ascii-animation.js" defer></script>
+
+</body>
 </html>
-

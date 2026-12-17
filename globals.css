@@ -1,53 +1,180 @@
-@import url("https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css");
-@import url('https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap');
-
-/* FONTS - top level, outside any selector */
-
 @font-face {
-  font-family: 'Neulis_Sans_Black';
-  src: url('./fonts/Neulis_Sans_Black.woff2') format('woff2');
-  font-weight: normal;
-  font-style: normal;
-  unicode-range: U+0000-FFFF;
+    font-family: "Funktional Grotesk";
+    src: url("./fonts/FunktionalGrotesk/FunktionalGrotesk-Light.otf") format("opentype");
+    font-weight: 300;
+    font-display: swap;
 }
 
 @font-face {
-  font-family: 'Neulis_Sans_Semi_Bold';
-  src: url('./fonts/Neulis_Sans_Semi_Bold.otf') format('opentype');
-  font-weight: normal;
-  font-style: normal;
-  unicode-range: U+0000-FFFF;
+    font-family: "Funktional Grotesk";
+    src: url("./fonts/FunktionalGrotesk/FunktionalGrotesk-Regular.otf") format("opentype");
+    font-weight: 400;
+    font-display: swap;
 }
 
 @font-face {
-  font-family: 'Nicon-Black';
-  src: url('./fonts/nicon-black.woff2') format('woff2');
-  font-display: swap;
-  font-weight: normal;
-  font-weight: 900;
-  font-style: normal;
+    font-family: "Funktional Grotesk";
+    src: url("./fonts/FunktionalGrotesk/FunktionalGrotesk-Medium.otf") format("opentype");
+    font-weight: 500;
+    font-display: swap;
 }
 
-/* GLOBAL STYLES */
+:root {
+    --bg: #191919;
+    --panel: #242424;
+    --border: #454545;
+
+    --text: #ffffff;
+    --muted: #a0a0a0;
+    --accent: #ffc0cb;
+
+    --font-sans: "Funktional Grotesk", Arial, "Noto Sans JP", sans-serif;
+    --font-mono: "Geist Mono", "Noto Sans JP", monospace;
+
+    --ui-unit: 1px;
+    --page-width: 1280px;
+    --gap: 24px;
+}
+
 * {
-  -webkit-font-smoothing: antialiased;
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
-html,
 body {
-  margin: 0;
-  height: 100%;
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
 }
 
-/* a blue color as a generic focus style */
-button:focus-visible {
-  outline: 2px solid #4a90e2 !important;
-  outline: -webkit-focus-ring-color auto 5px !important;
+h1, h2, p, ul {
+    margin: 0;
+}
+
+ul {
+    padding: 0;
+    list-style: none;
 }
 
 a {
-  text-decoration: none;
+    color: inherit;
+    text-decoration: none;
 }
 
+button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
 
+img {
+    display: block;
+    max-width: 100%;
+}
+
+::selection {
+    background: var(--accent);
+    color: var(--bg);
+}
+
+:focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: 4px;
+}
+
+/* Shared page width */
+.site-header,
+main,
+.site-footer {
+    width: var(--content-width, min(calc(100% - 32px), var(--page-width)));
+    margin-inline: auto;
+}
+
+/* =========================================
+   TERMINAL PANELS
+========================================= */
+
+.terminal-panel {
+    position: relative;
+
+    background: var(--panel);
+    border: calc(3 * var(--ui-unit)) double var(--muted);
+    border-radius: 0;
+
+    padding: calc(8 * var(--ui-unit));
+}
+
+.terminal-panel::before,
+.terminal-panel::after {
+    content: "";
+    position: absolute;
+
+    background-image: conic-gradient(
+        var(--muted) 25%,
+        transparent 0 50%,
+        var(--muted) 0 75%,
+        transparent 0
+    );
+
+    background-size: calc(4 * var(--ui-unit)) calc(4 * var(--ui-unit));
+    pointer-events: none;
+    opacity: 0.45;
+}
+
+.terminal-panel::before {
+    top: calc(5 * var(--ui-unit));
+    right: calc(-8 * var(--ui-unit));
+    bottom: calc(-8 * var(--ui-unit));
+    width: calc(5 * var(--ui-unit));
+}
+
+.terminal-panel::after {
+    left: calc(5 * var(--ui-unit));
+    right: calc(-8 * var(--ui-unit));
+    bottom: calc(-8 * var(--ui-unit));
+    height: calc(5 * var(--ui-unit));
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.site-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    padding-block: calc(28 * var(--ui-unit)) calc(16 * var(--ui-unit));
+}
+
+.logo {
+    width: calc(56 * var(--ui-unit));
+    filter: brightness(0) invert(1);
+}
+
+.lang-switch-eng {
+    display: flex;
+    gap: calc(9 * var(--ui-unit));
+}
+
+.lang-switch-eng button {
+    background: var(--muted);
+    color: var(--bg);
+
+    border: calc(3 * var(--ui-unit)) double var(--bg);
+    padding: calc(8 * var(--ui-unit)) calc(14 * var(--ui-unit));
+
+    font-family: var(--font-mono);
+    font-size: calc(13 * var(--ui-unit));
+}
+
+.lang-switch-eng button.active {
+    text-decoration: underline;
+    text-underline-offset: calc(4 * var(--ui-unit));
+}
+
+.lang-switch-eng button:hover,
+.lang-switch-eng button:focus-visible {
+    background: var(--accent);
+    color: var(--bg);
+}

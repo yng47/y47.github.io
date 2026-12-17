@@ -41,7 +41,8 @@ if (art) {
 
     const configs = [
         { folder: "./ascii/cat/", blink: false },
-        { folder: "./ascii/cat2/", blink: false }
+        { folder: "./ascii/cat2/", blink: false },
+		{ folder: "./ascii/cat3/", blink: false }
     ];
 
     const desktop = window.matchMedia(

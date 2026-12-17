@@ -1,0 +1,77 @@
+/* Fixed contact disclosure shared by work pages. */
+.work-contact {
+    position: fixed;
+    left: 50%;
+    bottom: max(calc(16 * var(--ui-unit)), env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    z-index: 20;
+    display: grid;
+    justify-items: center;
+    gap: calc(10 * var(--ui-unit));
+    width: max-content;
+    max-width: calc(100vw - 32px);
+    font-family: var(--font-mono);
+    font-size: calc(13 * var(--ui-unit));
+}
+
+.work-contact-toggle {
+    order: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: calc(8 * var(--ui-unit));
+    padding: calc(8 * var(--ui-unit)) calc(16 * var(--ui-unit));
+    color: var(--accent);
+}
+
+.work-contact-toggle:hover,
+.work-contact-toggle:focus-visible,
+.work-contact-toggle.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+}
+
+.contact-toggle-marker {
+    display: inline-block;
+}
+
+.work-contact-toggle.active .contact-toggle-marker {
+    transform: rotate(-90deg);
+}
+
+.work-contact-panel {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    padding: 6px 10px;
+    background: var(--panel);
+}
+
+.work-contact-panel[hidden] {
+    display: none;
+}
+
+.work-contact-panel a {
+    display: block;
+    padding: 3px 6px;
+    color: var(--text);
+    white-space: nowrap;
+}
+
+.work-contact-panel a:hover,
+.work-contact-panel a:focus-visible {
+    background: var(--accent);
+    color: var(--bg);
+}
+
+.contact-link-icon {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .work-contact-panel {
+        flex-direction: column;
+        gap: 3px;
+        padding: 6px 8px;
+    }
+}

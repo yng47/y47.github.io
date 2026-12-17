@@ -15,11 +15,14 @@ document.addEventListener("DOMContentLoaded", () => {
       skill_animator: "3D ANIMATOR",
       skill_xr: "XR / AR / VR",
       skill_vfx: "3D VFX",
-      role_generalist: "3DCG\nGENERALIST",
+      role_generalist: "3DCG GENERALIST",
       menu_archviz: "EVENT ARCHVIZ",
       menu_animation: "ANIMATION",
       menu_art: "CREATIVE ART",
-      menu_ai: "AI ART"
+      menu_ai: "AI ART",
+      contact: "Contact",
+      contact_email: "Email",
+      next_creative_art: "CREATIVE ART"
     },
     jp: {
       skills_title: "スキル",
@@ -28,17 +31,22 @@ document.addEventListener("DOMContentLoaded", () => {
       skill_animator: "3D アニメーション",
       skill_xr: "XR / AR / VR",
       skill_vfx: "3D 視覚効果",
-      role_generalist: "3DCG\nジェネラリスト",
+      role_generalist: "3DCGジェネラリスト",
       menu_archviz: "建築",
       menu_animation: "アニメーション",
       menu_art: "クリエイティブアート",
-      menu_ai: "AIアート"
+      menu_ai: "AIアート",
+      contact: "連絡先",
+      contact_email: "メール",
+      next_creative_art: "クリエイティブアート"
     },
   };
 
   function applyLanguage(lang) {
     // 1. Save the choice to the browser
-    localStorage.setItem("userLanguage", lang);
+    lang = lang === "jp" ? "jp" : "en";
+    document.documentElement.lang = lang === "jp" ? "ja" : "en";
+    try { localStorage.setItem("userLanguage", lang); } catch {}
 
     // 2. Update all text + apply CSS classes for rotation/styling
     document.querySelectorAll("[data-key]").forEach(el => {
@@ -70,6 +78,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // 4. Update the Toggle Buttons UI (only if they exist on this page)
     if (eng && jp) {
+      eng.setAttribute("aria-pressed", String(lang === "en"));
+      jp.setAttribute("aria-pressed", String(lang === "jp"));
       if (lang === "en") {
         eng.classList.add("active");
         jp.classList.remove("active");
@@ -81,7 +91,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // INITIALIZE: Check memory first, then default to English
-  const savedLang = localStorage.getItem("userLanguage") || "en";
+  let savedLang = "en";
+  try { savedLang = localStorage.getItem("userLanguage") || "en"; } catch {}
   applyLanguage(savedLang);
 
   // CLICK EVENTS (with safety checks)

@@ -1,95 +1,64 @@
 /* =========================================
-   ASCII CHARACTER — FONT
+   ASCII CHARACTER
 ========================================= */
 
-@font-face {
-    font-family: "JetBrains Mono";
-    src: url("./fonts/JetBrainsMono-Variable.ttf") format("truetype");
-    font-style: normal;
-    font-weight: 100 800;
-    font-display: swap;
-}
+.ascii-character {
+    container-type: inline-size;
 
+    width: min(100%, 510px);
+    transform: translateY(-12px);
+    min-width: 0;
 
-/* =========================================
-   CHARACTER CONTAINER
-========================================= */
+    background: transparent;
+    border: none;
 
-.iphone .main-container {
-    position: relative;
-}
-
-.iphone .main-container .ascii-character {
-    position: absolute;
-
-    top: 16%;
-    left: 56%;
-
-    z-index: 5;
-    width: max-content;
-
-    color: #303036;
-    pointer-events: auto;
     cursor: pointer;
     touch-action: manipulation;
-
-    animation: ascii-cat-float 1.4s steps(8) infinite;
-
-    will-change: transform;
+    user-select: none;
 }
 
+.ascii-character__art {
+    width: max-content;
+    margin-inline: auto;
 
-/* =========================================
-   ASCII ART
-========================================= */
-
-.iphone .main-container .ascii-character__art {
-    margin: 0;
-    padding: 0;
-
-    font-family: "JetBrains Mono", monospace !important;
-
-    font-size: 0.41vmin;
-    font-weight: 500;
+    font-family: var(--font-mono);
+    font-size: 0.95cqw;
+    font-weight: 400;
 
     line-height: 1;
     letter-spacing: 0;
-
     white-space: pre;
-    overflow: visible;
 
     font-variant-ligatures: none;
     font-feature-settings: "liga" 0, "calt" 0;
 
-    color: #303036 !important;
+    color: var(--muted);
+    opacity: 0.65;
 
-    user-select: none;
+    animation: ascii-float 1.4s steps(8) infinite;
 }
 
+.ascii-character:hover .ascii-character__art {
+    color: var(--accent);
+    opacity: 1;
+}
 
 /* =========================================
-   FLOATING — RETRO IDLE
+   FLOATING ANIMATION
 ========================================= */
 
-@keyframes ascii-cat-float {
+@keyframes ascii-float {
     0%, 100% {
         transform: translateY(0);
     }
 
     50% {
-        transform: translateY(-0.65vmin);
+        transform: translateY(-6px);
     }
 }
 
-
-/* =========================================
-   ACCESSIBILITY
-========================================= */
-
 @media (prefers-reduced-motion: reduce) {
-
-    .iphone .main-container .ascii-character {
+    .ascii-character__art {
         animation: none;
-        will-change: auto;
     }
 }

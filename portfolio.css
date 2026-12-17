@@ -1,0 +1,627 @@
+/* Shared work-page layout, separate from the homepage. */
+.work-page {
+    --ui-unit: max(1px, min(0.069444vw, 0.123457svh));
+    --content-width: min(calc(100% - 48 * var(--ui-unit)), calc(1100 * var(--ui-unit)));
+    --work-gap: calc(20 * var(--ui-unit));
+    --article-gap: calc(42 * var(--ui-unit));
+    --card-padding: calc(10 * var(--ui-unit));
+    --card-border: calc(3 * var(--ui-unit));
+
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+}
+
+.work-page .site-header {
+    align-items: flex-start;
+}
+
+.work-main {
+    display: grid;
+    gap: calc(32 * var(--ui-unit));
+    min-width: 0;
+    padding-bottom: calc(28 * var(--ui-unit));
+}
+
+/* Category navigation */
+.work-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(8 * var(--ui-unit));
+    padding-top: calc(12 * var(--ui-unit));
+    border-top: calc(1 * var(--ui-unit)) solid var(--border);
+}
+
+.work-nav-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: calc(10 * var(--ui-unit)) calc(14 * var(--ui-unit));
+    border: calc(1 * var(--ui-unit)) solid var(--border);
+    font-family: var(--font-mono);
+    font-size: calc(12 * var(--ui-unit));
+    line-height: 1.3;
+    color: var(--muted);
+    text-align: center;
+}
+
+.work-nav .work-nav-link {
+    flex: 1 1 auto;
+}
+
+.work-nav-link[aria-current="page"],
+.work-nav-link:hover,
+.work-nav-link:focus-visible {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+}
+
+.work-title {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: clamp(36px, 7vw, calc(110 * var(--ui-unit)));
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    color: #ADACA6;
+    overflow-wrap: anywhere;
+}
+
+/* Project groups: measure the actual available content width. */
+.work-projects {
+    display: grid;
+    gap: var(--article-gap);
+    min-width: 0;
+    justify-items: start;
+    container: work-projects / inline-size;
+}
+
+.work-group {
+    /* Both cards have the same total horizontal padding and border. */
+    --card-inset: calc(2 * (var(--card-padding) + var(--card-border)));
+    --portrait-width: calc(
+        (100% - var(--work-gap) - 2 * var(--card-inset))
+        * 81 / 337 + var(--card-inset)
+    );
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--work-gap);
+    align-items: start;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Once both players fit, keep the videos of each article in one row. */
+@container work-projects (min-width: 600px) {
+    .work-group {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Equal player heights: portrait and landscape widths are 81:256. */
+    .work-group--portrait-first {
+        grid-template-columns: var(--portrait-width) minmax(0, 1fr);
+    }
+
+    .work-group--portrait-last {
+        grid-template-columns: minmax(0, 1fr) var(--portrait-width);
+    }
+
+    .work-group--portrait-pair {
+        width: min(100%, calc(660 * var(--ui-unit)));
+    }
+}
+
+.work-card {
+    display: grid;
+    gap: calc(10 * var(--ui-unit));
+    min-width: 0;
+    width: 100%;
+    padding: var(--card-padding);
+    border-width: var(--card-border);
+}
+
+.work-card-title {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: calc(13 * var(--ui-unit));
+    font-weight: 400;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.work-media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    min-width: 0;
+    background: #111;
+    overflow: hidden;
+}
+
+.work-media--portrait {
+    aspect-ratio: 9 / 16;
+}
+
+.work-media iframe,
+.work-media video,
+.work-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.work-media > iframe {
+    position: absolute;
+    inset: 0;
+}
+
+.work-media img,
+.work-media video {
+    object-fit: contain;
+}
+
+.work-next {
+    display: flex;
+    justify-content: flex-end;
+    border-top: calc(1 * var(--ui-unit)) solid var(--border);
+    padding-top: calc(16 * var(--ui-unit));
+}
+
+.work-footer {
+    margin-top: auto;
+    /* Reserve space for the fixed, always-accessible contact control. */
+    min-height: calc(78 * var(--ui-unit));
+}
+
+/* Touch devices and narrow desktop windows. */
+@media (max-width: 900px) {
+    .work-page {
+        --content-width: min(calc(100% - 32px), 780px);
+        --work-gap: 16px;
+        --article-gap: 40px;
+        --card-padding: 6px;
+    }
+
+    .work-page .site-header {
+        padding-block: 20px 10px;
+    }
+
+    .work-page .logo {
+        width: 40px;
+    }
+
+    .work-page .lang-switch-eng {
+        gap: 8px;
+    }
+
+    .work-page .lang-switch-eng button {
+        font-size: 11px;
+        padding: 5px 9px;
+    }
+
+    .work-main {
+        gap: 22px;
+    }
+
+    .work-nav-link,
+    .work-card-title {
+        font-size: 11px;
+    }
+
+    .work-nav-link {
+        padding: 8px 10px;
+    }
+
+    .work-card {
+        gap: 7px;
+    }
+
+    .work-card::before,
+    .work-card::after {
+        right: -5px;
+        bottom: -5px;
+    }
+
+    .work-card::before {
+        width: 2px;
+    }
+
+    .work-card::after {
+        height: 2px;
+    }
+}
+
+@media (max-width: 600px) {
+    .work-title {
+        font-size: clamp(32px, 10vw, 64px);
+    }
+
+    .work-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+.scroll-top {
+    position: fixed;
+    right: max(calc(20 * var(--ui-unit)), env(safe-area-inset-right));
+    bottom: max(calc(16 * var(--ui-unit)), env(safe-area-inset-bottom));
+
+    width: calc(36 * var(--ui-unit));
+    height: calc(36 * var(--ui-unit));
+    padding: 0;
+
+    display: grid;
+    place-items: center;
+
+    font-family: var(--font-mono);
+    font-size: calc(20 * var(--ui-unit));
+    color: var(--accent);
+
+    z-index: 20;
+}
+
+.scroll-top[hidden] {
+    display: none;
+}
+
+.scroll-top:hover,
+.scroll-top:focus-visible {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+}
+
+/* Landscape phones */
+@media (orientation: landscape)
+    and (max-height: 500px)
+    and (max-width: 1000px) {
+
+    .work-page {
+        --work-gap: 10px;
+        --article-gap: 24px;
+        --card-padding: 4px;
+
+        --player-height: max(90px, calc(100svh - 180px));
+    }
+
+    .work-page .site-header {
+        padding-block: 10px 6px;
+    }
+
+    .work-page .logo {
+        width: 32px;
+    }
+
+    .work-page .lang-switch-eng button {
+        font-size: 10px;
+        padding: 4px 8px;
+    }
+
+    .work-main {
+        gap: 8px;
+    }
+
+    .work-nav {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        padding-top: 6px;
+        gap: 6px;
+    }
+
+    .work-nav-link {
+        font-size: 10px;
+        padding: 5px 8px;
+    }
+
+    .work-title {
+        font-size: clamp(24px, 8svh, 36px);
+    }
+
+    .work-card {
+        gap: 4px;
+    }
+
+    .work-card-title {
+        font-size: 10px;
+    }
+
+    /* Two landscape videos */
+    .work-group {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: min(100%, calc(
+            var(--player-height) * 32 / 9
+            + 2 * var(--card-inset) + var(--work-gap)
+        ));
+    }
+
+    /* Mixed orientations */
+    .work-group--portrait-first,
+    .work-group--portrait-last {
+        width: min(100%, calc(
+            var(--player-height) * 337 / 144
+            + 2 * var(--card-inset) + var(--work-gap)
+        ));
+    }
+
+    .work-group--portrait-first {
+        grid-template-columns: var(--portrait-width) minmax(0, 1fr);
+    }
+
+    .work-group--portrait-last {
+        grid-template-columns: minmax(0, 1fr) var(--portrait-width);
+    }
+
+    /* Two portrait videos */
+    .work-group--portrait-pair {
+        width: min(100%, calc(
+            var(--player-height) * 9 / 8
+            + 2 * var(--card-inset) + var(--work-gap)
+        ));
+    }
+}
+
+/* =========================================================
+   Shared media grids and slideshows
+   ========================================================= */
+
+/* Media galleries reuse the shared work-page cards and spacing. */
+
+.work-gallery-group {
+    display: grid;
+    gap: var(--work-gap);
+    width: 100%;
+    min-width: 0;
+    justify-items: start;
+}
+
+.work-gallery {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--work-gap);
+    width: 100%;
+    min-width: 0;
+    align-items: start;
+}
+
+.work-media--square {
+    aspect-ratio: 1;
+}
+
+/* The still image cannot change the allocated aspect ratio. */
+.work-gallery .work-media > img {
+    position: absolute;
+    inset: 0;
+}
+
+/* Shared container from portfolio.css; narrow screens stay single column. */
+@container work-projects (min-width: 600px) {
+    .work-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@container work-projects (min-width: 760px) {
+    .work-gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Landscape phones: keep the first row visible below the compact header. */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 1000px) {
+    .work-gallery {
+        --gallery-card-inset: calc(2 * (var(--card-padding) + var(--card-border)));
+        --gallery-player-height: max(90px, calc(100svh - 160px));
+
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .work-gallery--square {
+        width: min(100%, calc(
+            3 * var(--gallery-player-height)
+            + 3 * var(--gallery-card-inset)
+            + 2 * var(--work-gap)
+        ));
+    }
+
+    .work-gallery--portrait {
+        width: min(100%, calc(
+            3 * var(--gallery-player-height) * 9 / 16
+            + 3 * var(--gallery-card-inset)
+            + 2 * var(--work-gap)
+        ));
+    }
+}
+
+/* =========================================================
+   Project rows and interactive slideshows
+   Uses the same cards, container, colors and spacing as other work pages.
+   ========================================================= */
+
+.archviz-projects {
+    --archviz-card-inset: calc(2 * (var(--card-padding) + var(--card-border)));
+    --archviz-media-height: max(100px, min(
+        calc(390 * var(--ui-unit)),
+        calc(100svh - 300 * var(--ui-unit))
+    ));
+    --archviz-thumb-size: clamp(36px, 5svh, calc(58 * var(--ui-unit)));
+}
+
+.archviz-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--work-gap);
+    width: 100%;
+    min-width: 0;
+    justify-items: start;
+    align-items: start;
+
+    /* Sum of the original media ratios and count are provided by the HTML.
+       Subtract card insets and gaps before allocating equal media heights. */
+    --row-fit-height: calc(
+        (100cqi - (var(--row-count) - 1) * var(--work-gap)
+        - var(--row-count) * var(--archviz-card-inset))
+        / var(--row-ratio)
+    );
+    --row-height: min(var(--archviz-media-height), var(--row-fit-height));
+}
+
+.archviz-card {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.archviz-card .work-media {
+    aspect-ratio: var(--media-ratio);
+}
+
+.archviz-card .work-card-title {
+    min-height: 1.4em;
+}
+
+.archviz-card .active-main {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    filter: blur(10px);
+    transition: opacity 0.6s ease-in-out, filter 0.6s ease-in-out;
+}
+
+.archviz-card .active-main.loaded {
+    opacity: 1;
+    filter: none;
+}
+
+/* Slideshow controls retain the original JavaScript selectors. */
+.archviz-card .arrows {
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+    padding-inline: 6px;
+    pointer-events: none;
+}
+
+.archviz-card .arrows button {
+    display: grid;
+    place-items: center;
+    width: calc(30 * var(--ui-unit));
+    height: calc(30 * var(--ui-unit));
+    padding: 0;
+    background: var(--panel);
+    border: 1px solid var(--muted);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: calc(20 * var(--ui-unit));
+    line-height: 1;
+    pointer-events: auto;
+}
+
+.archviz-card .arrows button:hover,
+.archviz-card .arrows button:focus-visible {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+}
+
+.archviz-card .thumbnails {
+    display: flex;
+    gap: calc(5 * var(--ui-unit));
+    min-width: 0;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) var(--panel);
+}
+
+.archviz-card .thumb {
+    display: block;
+    flex: 0 0 var(--archviz-thumb-size);
+    width: var(--archviz-thumb-size);
+    height: var(--archviz-thumb-size);
+    padding: 0;
+    overflow: hidden;
+    opacity: 0.65;
+    border: 1px solid var(--border);
+    background: var(--bg);
+}
+
+.archviz-card .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.archviz-card .thumb.active,
+.archviz-card .thumb:hover,
+.archviz-card .thumb:focus-visible {
+    opacity: 1;
+    border-color: var(--accent);
+}
+
+.archviz-card .thumb:focus-visible {
+    outline-offset: -2px;
+}
+
+/* Portrait phones: a consistent card width, with a height budget on
+   shorter displays to maximize the chance of fitting the first project. */
+@container work-projects (width < 600px) {
+    .archviz-card {
+        width: min(100%, max(220px, calc(
+            (100svh - 270px) * 0.81 + var(--archviz-card-inset)
+        )));
+    }
+}
+
+/* Side-by-side galleries with equal media heights and left alignment. */
+@container work-projects (min-width: 600px) {
+    .archviz-row {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .archviz-card {
+        flex: 0 0 auto;
+        width: min(100%, calc(
+            var(--media-ratio) * var(--row-height) + var(--archviz-card-inset)
+        ));
+    }
+}
+
+/* Compact landscape phones: reserve vertical room for header, title,
+   thumbnails and the fixed contact control. */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 1000px) {
+    .archviz-projects {
+        --archviz-media-height: max(75px, calc(100svh - 220px));
+        --archviz-thumb-size: 30px;
+    }
+
+    .archviz-row {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .archviz-card {
+        flex: 0 0 auto;
+        width: min(100%, calc(
+            var(--media-ratio) * var(--row-height) + var(--archviz-card-inset)
+        ));
+    }
+
+    .archviz-card .arrows button {
+        width: 24px;
+        height: 24px;
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .archviz-card .active-main {
+        transition: none;
+    }
+}
