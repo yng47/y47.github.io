@@ -546,3 +546,22 @@
         margin-top: 8px;
     }
 }
+
+/* Compact portrait viewports */
+@media (orientation: portrait)
+    and (max-width: 900px)
+    and (max-height: 779px) {
+
+    .ascii-character {
+        width: min(86%, 70vw, 32svh, 380px);
+    }
+
+    @container portfolio-grid (max-width: 480px) {
+        .portfolio {
+            height: min(
+                calc(92cqw + var(--portfolio-gap)),
+                34svh
+            );
+        }
+    }
+}
